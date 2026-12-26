@@ -239,6 +239,33 @@ fn extract_single_gpu(gpu_node: &LhmNode) -> Option<GpuSensors> {
     })
 }
 
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct CpuSensors {
+    pub name: String,
+    pub total_load: f32,
+    pub per_core_load: Vec<f32>,
+    pub temperature: Option<f32>,
+    pub power: Option<f32>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct MemorySensors {
+    pub used_percent: f32,
+    pub used_gb: f32,
+    pub total_gb: f32,
+    pub swap_used_percent: f32,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct GpuSensors {
+    pub name: String,
+    pub utilization: f32,
+    pub vram_used_mb: f32,
+    pub vram_total_mb: f32,
+    pub temperature: f32,
+    pub power_watts: f32,
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -385,31 +412,4 @@ mod tests {
         assert!(extract_memory(&empty).is_none());
         assert!(extract_gpus(&empty).is_empty());
     }
-}
-
-#[derive(Debug, Clone, Default, serde::Serialize)]
-pub struct CpuSensors {
-    pub name: String,
-    pub total_load: f32,
-    pub per_core_load: Vec<f32>,
-    pub temperature: Option<f32>,
-    pub power: Option<f32>,
-}
-
-#[derive(Debug, Clone, Default, serde::Serialize)]
-pub struct MemorySensors {
-    pub used_percent: f32,
-    pub used_gb: f32,
-    pub total_gb: f32,
-    pub swap_used_percent: f32,
-}
-
-#[derive(Debug, Clone, Default, serde::Serialize)]
-pub struct GpuSensors {
-    pub name: String,
-    pub utilization: f32,
-    pub vram_used_mb: f32,
-    pub vram_total_mb: f32,
-    pub temperature: f32,
-    pub power_watts: f32,
 }
